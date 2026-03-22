@@ -1,0 +1,24 @@
+{
+  "_comment": "音效映射表 - 定義 BGM/SFX 檔案路徑與事件對應",
+  "_usage": "由 AudioEngine.loadSoundMap() 載入",
+
+  "bgm": {
+    "_comment": "格式: bgmName → 檔案相對路徑",
+    "_placeholder": "放入 BGM 檔案後在此定義路徑即可啟用背景音樂。"
+  },
+
+  "sfx": {
+    "_comment": "格式: sfxName → 檔案相對路徑",
+    "_placeholder": "放入 SFX 檔案後在此定義路徑即可啟用音效。"
+  },
+
+  "themeBgm": {
+    "_comment": "格式: theme → bgmName（樓層主題自動切換 BGM）",
+    "_placeholder": "定義每個場景主題對應的 BGM 名稱。"
+  },
+
+  "eventMap": {
+    "_comment": "格式: eventName → sfxName（事件自動播放音效）",
+    "_placeholder": "支援的事件：combat_resolved, combat_failed, door_opened, item_picked, floor_changed, dialog_started, enemy_defeated"
+  }
+}

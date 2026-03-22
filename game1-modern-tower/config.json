@@ -1,0 +1,57 @@
+{
+  "gameId": "game1-modern-tower",
+  "title": "魔塔：都市傳說",
+  "tileSize": 32,
+  "canvasWidth": 960,
+  "canvasHeight": 640,
+  "saveSlots": 3,
+  "player": {
+    "startFloor": 1,
+    "startPos": [6, 11],
+    "startStats": {
+      "hp": 1000,
+      "atk": 10,
+      "def": 10,
+      "gold": 0,
+      "keys": { "yellow": 1, "blue": 0, "red": 0 }
+    }
+  },
+  "map": {
+    "defaultWidth": 13,
+    "defaultHeight": 13
+  },
+  "ui": {
+    "hudWidth": 200,
+    "hudPosition": "left",
+    "layout": {
+      "HUD_X": 16,
+      "HUD_Y": 16,
+      "HUD_W": 200,
+      "HUD_H": 400,
+      "MAP_X": 232,
+      "MAP_Y": 16,
+      "MAP_W": 416,
+      "MAP_H": 416,
+      "MSG_X": 16,
+      "MSG_Y": 448,
+      "MSG_W": 928,
+      "MSG_H": 176,
+      "BG_COLOR": "#1a1a2e",
+      "PANEL_BG": "#16213e",
+      "BORDER": "#0f3460",
+      "ACCENT_BORDER": "#533483",
+      "DANGER_BORDER": "#e94560",
+      "TEXT_PRIMARY": "#ffffff",
+      "TEXT_SECONDARY": "#e0e0e0",
+      "TEXT_LABEL": "#a0a0a0",
+      "TEXT_MUTED": "#808080",
+      "TEXT_DAMAGE": "#e94560",
+      "TEXT_GAIN": "#53d769",
+      "TEXT_SYSTEM": "#ffd700",
+      "HP_COLOR": "#e94560",
+      "ATK_COLOR": "#ff6b35",
+      "DEF_COLOR": "#4ea8de",
+      "GOLD_COLOR": "#ffd700"
+    }
+  }
+}

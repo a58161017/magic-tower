@@ -1,0 +1,184 @@
+{
+  "items": {
+    "consumables": {
+      "small_potion": {
+        "id": "small_potion",
+        "name": "超商御飯糰",
+        "description": "便利商店的基本補給品",
+        "type": "consumable",
+        "effect": { "hp": 200 },
+        "color": "#F44336",
+        "tileChar": "h"
+      },
+      "large_potion": {
+        "id": "large_potion",
+        "name": "便當店特製雞腿飯",
+        "description": "戰鬥阿姨的愛心便當，回復量驚人",
+        "type": "consumable",
+        "effect": { "hp": 500 },
+        "color": "#D32F2F",
+        "tileChar": "H"
+      }
+    },
+
+    "gems": {
+      "attack_gem": {
+        "id": "attack_gem",
+        "name": "能量飲料",
+        "description": "喝了之後攻擊力上升",
+        "type": "gem",
+        "effect": { "attack": 3 },
+        "color": "#FF6D00",
+        "tileChar": "a"
+      },
+      "defense_gem": {
+        "id": "defense_gem",
+        "name": "防彈咖啡",
+        "description": "喝了之後防禦力上升",
+        "type": "gem",
+        "effect": { "defense": 3 },
+        "color": "#2962FF",
+        "tileChar": "d"
+      }
+    },
+
+    "keys": {
+      "yellow_key": {
+        "id": "yellow_key",
+        "name": "黃色門卡",
+        "description": "一般門禁卡，可開啟黃色門",
+        "type": "key",
+        "keyColor": "yellow",
+        "color": "#FFD600",
+        "tileChar": "1"
+      },
+      "blue_key": {
+        "id": "blue_key",
+        "name": "藍色門卡",
+        "description": "高級門禁卡，可開啟藍色安全門",
+        "type": "key",
+        "keyColor": "blue",
+        "color": "#2979FF",
+        "tileChar": "2"
+      },
+      "red_key": {
+        "id": "red_key",
+        "name": "紅色門卡",
+        "description": "最高權限門卡，極為稀有",
+        "type": "key",
+        "keyColor": "red",
+        "color": "#D50000",
+        "tileChar": "3"
+      }
+    },
+
+    "special": {
+      "mysterious_app": {
+        "id": "mysterious_app",
+        "name": "神秘手機APP",
+        "description": "店長給的APP，可以掃描周圍NPC的戰鬥數據",
+        "type": "special",
+        "effect": { "enableMonsterInfo": true },
+        "color": "#00E676",
+        "tileChar": "A",
+        "unique": true,
+        "storyTrigger": "opening"
+      },
+      "encrypted_file": {
+        "id": "encrypted_file",
+        "name": "加密文件",
+        "description": "在辦公室發現的加密文件，內容是亂碼",
+        "type": "special",
+        "effect": { "storyFlag": "encrypted_file_found" },
+        "color": "#B0BEC5",
+        "tileChar": "F",
+        "unique": true,
+        "storyTrigger": "office_secret"
+      },
+      "alien_fragment": {
+        "id": "alien_fragment",
+        "name": "神秘碎片",
+        "description": "散發微弱光芒的不明碎片，收集全部也許會發生什麼...",
+        "type": "special",
+        "effect": { "storyFlag": "fragment_collected" },
+        "color": "#E040FB",
+        "tileChar": "X",
+        "collectible": true,
+        "totalCount": 5
+      }
+    },
+
+    "doors": {
+      "yellow_door": {
+        "id": "yellow_door",
+        "name": "黃色門",
+        "description": "一般門禁，需要黃色門卡",
+        "type": "door",
+        "keyRequired": "yellow",
+        "color": "#FFD600",
+        "tileChar": "Y"
+      },
+      "blue_door": {
+        "id": "blue_door",
+        "name": "藍色安全門",
+        "description": "高安全門禁，需要藍色門卡",
+        "type": "door",
+        "keyRequired": "blue",
+        "color": "#2979FF",
+        "tileChar": "B"
+      },
+      "red_door": {
+        "id": "red_door",
+        "name": "紅色機密門",
+        "description": "最高機密門禁，需要紅色門卡",
+        "type": "door",
+        "keyRequired": "red",
+        "color": "#D50000",
+        "tileChar": "R"
+      }
+    }
+  },
+
+  "shop": {
+    "name": "大樓販賣機",
+    "description": "辦公大樓裡的自動販賣機",
+    "basePrice": 25,
+    "priceIncrement": 25,
+    "options": [
+      {
+        "id": "shop_hp",
+        "name": "高級營養液",
+        "description": "回復800 HP",
+        "effect": { "hp": 800 }
+      },
+      {
+        "id": "shop_attack",
+        "name": "濃縮能量飲",
+        "description": "攻擊 +4",
+        "effect": { "attack": 4 }
+      },
+      {
+        "id": "shop_defense",
+        "name": "防護強化劑",
+        "description": "防禦 +4",
+        "effect": { "defense": 4 }
+      }
+    ]
+  },
+
+  "player": {
+    "name": "宅男主角",
+    "initialStats": {
+      "hp": 1000,
+      "attack": 10,
+      "defense": 10,
+      "gold": 0,
+      "keys": {
+        "yellow": 1,
+        "blue": 0,
+        "red": 0
+      }
+    },
+    "color": "#FFEB3B"
+  }
+}

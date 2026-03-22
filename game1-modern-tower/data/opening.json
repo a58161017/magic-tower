@@ -1,0 +1,217 @@
+{
+  "_schema": {
+    "description": "開場動畫分鏡腳本，由動畫引擎逐幕播放",
+    "canvas": { "width": 960, "height": 640 },
+    "totalDuration": "約 18 秒（可按空白鍵跳過）",
+    "effect_types": {
+      "typewriter": "文字逐字顯現，speed = 每字毫秒數",
+      "fade_in": "整幕從黑漸亮",
+      "fade_out": "整幕漸暗到黑",
+      "pan": "鏡頭平移，direction + distance（像素）",
+      "building_silhouette": "大樓剪影繪製，windows_lit = 亮燈數量動畫",
+      "glitch": "故障效果，intensity = 0-1",
+      "particles": "粒子效果，type = falling_light / rising_dust",
+      "character_slide": "角色從畫面外滑入",
+      "scene_crossfade": "場景交叉淡入淡出"
+    }
+  },
+
+  "scenes": [
+    {
+      "id": "s1_darkness",
+      "duration": 3500,
+      "background": "#000000",
+      "effects": [
+        { "type": "fade_in", "delay": 0, "duration": 800 }
+      ],
+      "texts": [
+        {
+          "content": "「你這個月的房租呢？」",
+          "style": "dialog",
+          "position": { "x": 480, "y": 260 },
+          "color": "#888888",
+          "fontSize": 20,
+          "typewriter": { "speed": 60, "delay": 800 }
+        },
+        {
+          "content": "「……滾出去。」",
+          "style": "dialog",
+          "position": { "x": 480, "y": 310 },
+          "color": "#666666",
+          "fontSize": 20,
+          "typewriter": { "speed": 50, "delay": 2200 }
+        }
+      ],
+      "description": "黑幕。房東的聲音。簡短、冷酷。建立主角的處境。"
+    },
+
+    {
+      "id": "s2_street",
+      "duration": 3000,
+      "background": "#0a0a14",
+      "effects": [
+        { "type": "fade_in", "delay": 0, "duration": 600 },
+        { "type": "particles", "particleType": "falling_light", "count": 15, "color": "#ffdd44", "opacity": 0.3, "description": "路燈光點緩緩飄落" }
+      ],
+      "texts": [
+        {
+          "content": "深夜。行李箱的輪子在柏油路上嘎嘎作響。",
+          "style": "narration",
+          "position": { "x": 480, "y": 280 },
+          "color": "#aaaaaa",
+          "fontSize": 16,
+          "typewriter": { "speed": 55, "delay": 300 }
+        },
+        {
+          "content": "前方，一棟亮著燈的大樓。",
+          "style": "narration",
+          "position": { "x": 480, "y": 330 },
+          "color": "#cccccc",
+          "fontSize": 16,
+          "typewriter": { "speed": 55, "delay": 2000 }
+        }
+      ],
+      "description": "深夜街頭。光點粒子營造路燈氛圍。引導視線到大樓。"
+    },
+
+    {
+      "id": "s3_building",
+      "duration": 4000,
+      "background": "#050510",
+      "effects": [
+        { "type": "fade_in", "delay": 0, "duration": 400 },
+        { "type": "building_silhouette", "x": 380, "y": 80, "width": 200, "height": 450, "color": "#1a1a2e", "windowColor": "#ffcc44", "windowLitSequence": "bottom_to_top", "litInterval": 300, "totalWindows": 30, "description": "大樓剪影從底層開始逐格亮燈" },
+        { "type": "pan", "direction": "up", "distance": 40, "duration": 3500, "description": "緩慢向上平移，暗示大樓高度" }
+      ],
+      "texts": [
+        {
+          "content": "「現代都市大樓」",
+          "style": "title",
+          "position": { "x": 480, "y": 560 },
+          "color": "#ffffff",
+          "fontSize": 14,
+          "typewriter": { "speed": 80, "delay": 500 }
+        },
+        {
+          "content": "據說——沒有人能走到頂樓。",
+          "style": "narration",
+          "position": { "x": 480, "y": 590 },
+          "color": "#e94560",
+          "fontSize": 14,
+          "typewriter": { "speed": 65, "delay": 2200 }
+        }
+      ],
+      "description": "大樓剪影登場。窗戶從下到上逐格亮起。鏡頭緩緩上移。底部出現暗示性文字。"
+    },
+
+    {
+      "id": "s4_glitch",
+      "duration": 2000,
+      "background": "#050510",
+      "effects": [
+        { "type": "glitch", "intensity": 0.3, "delay": 0, "duration": 300, "description": "輕微故障" },
+        { "type": "glitch", "intensity": 0.8, "delay": 600, "duration": 200, "description": "強烈故障" },
+        { "type": "glitch", "intensity": 0.5, "delay": 1200, "duration": 400, "description": "持續故障" }
+      ],
+      "texts": [
+        {
+          "content": "Ȩ̵R̷R̸O̶R̵",
+          "style": "glitch_text",
+          "position": { "x": 480, "y": 320 },
+          "color": "#e94560",
+          "fontSize": 28,
+          "flash": { "on": 150, "off": 100, "cycles": 3, "delay": 400 }
+        },
+        {
+          "content": "歡迎光臨。",
+          "style": "narration",
+          "position": { "x": 480, "y": 380 },
+          "color": "#ffffff",
+          "fontSize": 18,
+          "typewriter": { "speed": 100, "delay": 1400 }
+        }
+      ],
+      "sfx": [
+        { "type": "glitch_buzz", "delay": 0 },
+        { "type": "glitch_buzz", "delay": 600 },
+        { "type": "door_chime", "delay": 1400, "description": "便利商店門鈴聲" }
+      ],
+      "description": "畫面劇烈故障。ERROR 閃爍。然後突然平靜——便利商店的門鈴聲。暗示這棟大樓不正常。"
+    },
+
+    {
+      "id": "s5_entrance",
+      "duration": 3000,
+      "background": "#1a1a2e",
+      "effects": [
+        { "type": "fade_in", "delay": 0, "duration": 500 },
+        { "type": "character_slide", "from": "bottom", "to": { "x": 480, "y": 400 }, "duration": 1000, "delay": 300, "description": "主角從畫面下方滑入" },
+        { "type": "particles", "particleType": "rising_dust", "count": 8, "color": "#ffffff", "opacity": 0.15, "description": "空氣中的微塵" }
+      ],
+      "texts": [
+        {
+          "content": "（推開門，冷氣迎面而來。）",
+          "style": "inner_thought",
+          "position": { "x": 480, "y": 200 },
+          "color": "#aaaaaa",
+          "fontSize": 16,
+          "typewriter": { "speed": 50, "delay": 800 }
+        },
+        {
+          "content": "（至少……今晚有地方待了。）",
+          "style": "inner_thought",
+          "position": { "x": 480, "y": 240 },
+          "color": "#aaaaaa",
+          "fontSize": 16,
+          "typewriter": { "speed": 50, "delay": 1800 }
+        }
+      ],
+      "description": "場景切換到便利商店內部。主角小人從下方滑入。內心獨白建立角色。"
+    },
+
+    {
+      "id": "s6_title",
+      "duration": 3000,
+      "background": "#000000",
+      "effects": [
+        { "type": "fade_in", "delay": 0, "duration": 600 },
+        { "type": "fade_out", "delay": 2200, "duration": 800 }
+      ],
+      "texts": [
+        {
+          "content": "魔塔：都市傳說",
+          "style": "game_title",
+          "position": { "x": 480, "y": 280 },
+          "color": "#ffffff",
+          "fontSize": 36,
+          "typewriter": { "speed": 120, "delay": 400 },
+          "glow": { "color": "#533483", "blur": 20 }
+        },
+        {
+          "content": "Modern Tower",
+          "style": "subtitle",
+          "position": { "x": 480, "y": 340 },
+          "color": "#808080",
+          "fontSize": 16,
+          "typewriter": { "speed": 60, "delay": 1400 }
+        }
+      ],
+      "sfx": [
+        { "type": "title_reveal", "delay": 400, "description": "標題出現音效" }
+      ],
+      "description": "黑幕。遊戲標題逐字顯現，帶紫色光暈。副標題淡入。然後整體淡出，銜接遊戲。"
+    }
+  ],
+
+  "transition_to_game": {
+    "type": "scene_crossfade",
+    "duration": 1000,
+    "description": "標題淡出後，交叉淡入 1F 便利商店的實際遊戲畫面，無縫銜接"
+  },
+
+  "skip": {
+    "key": " ",
+    "holdDuration": 0,
+    "description": "按空白鍵立即跳過整段動畫，直接進入遊戲"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "convenience_store": {
+    "name": "便利商店",
+    "floors": [1],
+    "bgColor": "#f0e8d0",
+    "wallColor": "#8B7355",
+    "floorColor": "#FFF8DC",
+    "atmosphere": "warm",
+    "description": "明亮的便利商店，自動門、貨架走道、冷藏櫃"
+  },
+  "internet_cafe": {
+    "name": "網咖",
+    "floors": [2],
+    "bgColor": "#2a2a3a",
+    "wallColor": "#1a1a2e",
+    "floorColor": "#3a3a4a",
+    "atmosphere": "warm_dim",
+    "description": "昏暗的網咖，電腦桌隔間、油膩桌面"
+  },
+  "night_market": {
+    "name": "夜市小吃街",
+    "floors": [3],
+    "bgColor": "#1a1a40",
+    "wallColor": "#0d0d30",
+    "floorColor": "#2a2a50",
+    "atmosphere": "warm_neon",
+    "description": "擁擠的夜市，攤位林立、霓虹燈招牌閃爍"
+  },
+  "office_lobby": {
+    "name": "辦公大樓大廳",
+    "floors": [4],
+    "bgColor": "#e8e8e8",
+    "wallColor": "#9e9e9e",
+    "floorColor": "#f5f5f5",
+    "atmosphere": "cold_formal",
+    "description": "大理石地板、電梯門、警衛室"
+  },
+  "office_floor": {
+    "name": "辦公室樓層",
+    "floors": [5],
+    "bgColor": "#d0d0d8",
+    "wallColor": "#888890",
+    "floorColor": "#e0e0e8",
+    "atmosphere": "cold_oppressive",
+    "description": "隔間、會議室、茶水間"
+  },
+  "bank_court": {
+    "name": "銀行 / 法院",
+    "floors": [6],
+    "bgColor": "#c8c8d0",
+    "wallColor": "#707080",
+    "floorColor": "#d8d8e0",
+    "atmosphere": "cold_institutional",
+    "description": "櫃檯、等候區、金庫門"
+  },
+  "police_hospital": {
+    "name": "警局 / 醫院",
+    "floors": [7],
+    "bgColor": "#b8c8b8",
+    "wallColor": "#607060",
+    "floorColor": "#d0e0d0",
+    "atmosphere": "tense",
+    "description": "鐵欄、手術燈、走廊"
+  },
+  "aquarium": {
+    "name": "水族館",
+    "floors": [8],
+    "bgColor": "#0a2a4a",
+    "wallColor": "#0a1a3a",
+    "floorColor": "#1a3a5a",
+    "atmosphere": "eerie_beautiful",
+    "description": "藍色光線、巨型水槽、海底隧道"
+  },
+  "rooftop_spaceship": {
+    "name": "頂樓天台 → 飛船內部",
+    "floors": [9],
+    "bgColor": "#1a1a2a",
+    "wallColor": "#2a2a4a",
+    "floorColor": "#0a0a1a",
+    "atmosphere": "scifi_shock",
+    "description": "天台被UFO光束照射 → 金屬走廊"
+  },
+  "alien_bridge": {
+    "name": "外星指揮艦橋",
+    "floors": [10],
+    "bgColor": "#0a001a",
+    "wallColor": "#1a0a3a",
+    "floorColor": "#0a0a2a",
+    "atmosphere": "scifi_alien",
+    "description": "全息螢幕、異形裝置、傳送門"
+  }
+}

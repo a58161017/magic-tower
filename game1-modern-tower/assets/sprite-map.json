@@ -1,0 +1,31 @@
+{
+  "_comment": "Sprite 映射表 - 定義 tile ID 對應 spritesheet 中的位置",
+  "_usage": "由 SpriteManager.loadSpriteMap() 載入",
+
+  "tilesets": {
+    "common": "tilesets/common.png"
+  },
+
+  "themes": {
+    "convenience_store": "theme_convenience_store",
+    "internet_cafe": "theme_internet_cafe",
+    "night_market": "theme_night_market",
+    "office_lobby": "theme_office_lobby",
+    "office_floor": "theme_office_floor",
+    "bank_court": "theme_bank_court",
+    "police_hospital": "theme_police_hospital",
+    "aquarium": "theme_aquarium",
+    "rooftop_spaceship": "theme_rooftop_spaceship",
+    "alien_bridge": "theme_alien_bridge"
+  },
+
+  "tiles": {
+    "_comment": "格式: tileId → [col, row] (使用 common tileset) 或 { tileset, col, row }",
+    "_placeholder": "目前為空，使用色塊 fallback。放入 tileset 圖片後在此定義映射即可啟用精靈圖渲染。"
+  },
+
+  "animations": {
+    "_comment": "格式: animName → { tileset, frames: [{col, row}], frameDuration }",
+    "_placeholder": "放入角色 spritesheet 後在此定義動畫幀。"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "20": {
+    "name": "能量飲料",
+    "type": "potion",
+    "effect": { "hp": 200 },
+    "description": "小罐能量飲料，回復 200 HP。"
+  },
+  "21": {
+    "name": "雞腿便當",
+    "type": "potion",
+    "effect": { "hp": 500 },
+    "description": "戰鬥阿姨的愛心便當，回復 500 HP。"
+  },
+  "22": {
+    "name": "蛋白粉",
+    "type": "gem",
+    "effect": { "atk": 3 },
+    "description": "高濃度蛋白粉，攻擊力 +3。"
+  },
+  "23": {
+    "name": "防彈背心碎片",
+    "type": "gem",
+    "effect": { "def": 3 },
+    "description": "防彈背心的碎片，防禦力 +3。"
+  },
+  "24": {
+    "name": "鐵管",
+    "type": "equipment",
+    "effect": { "atk": 10 },
+    "description": "從工地撿來的鐵管，攻擊力 +10。"
+  },
+  "25": {
+    "name": "聖劍·正義執行",
+    "type": "equipment",
+    "effect": { "atk": 20 },
+    "description": "法院深處的正義之劍，攻擊力 +20。"
+  },
+  "26": {
+    "name": "防刺背心",
+    "type": "equipment",
+    "effect": { "def": 10 },
+    "description": "辦公大樓警衛室的防刺背心，防禦力 +10。"
+  },
+  "27": {
+    "name": "聖盾·生命守護",
+    "type": "equipment",
+    "effect": { "def": 20 },
+    "description": "水族館深處的神秘護盾，防禦力 +20。"
+  },
+
+  "30": {
+    "name": "普通門禁卡",
+    "type": "key",
+    "keyColor": "yellow",
+    "description": "黃色門禁卡，可開啟一般門禁。"
+  },
+  "31": {
+    "name": "進階門禁卡",
+    "type": "key",
+    "keyColor": "blue",
+    "description": "藍色門禁卡，可開啟高安全門禁。"
+  },
+  "32": {
+    "name": "VIP 通行證",
+    "type": "key",
+    "keyColor": "red",
+    "description": "紅色 VIP 通行證，可開啟最高機密門禁。"
+  },
+
+  "shop": {
+    "name": "大樓販賣機",
+    "description": "辦公大樓裡的自動販賣機",
+    "basePrice": 25,
+    "priceIncrement": 25,
+    "options": [
+      { "label": "高級營養液 (+800 HP)", "effect": { "hp": 800 } },
+      { "label": "濃縮能量飲 (+4 ATK)", "effect": { "atk": 4 } },
+      { "label": "防護強化劑 (+4 DEF)", "effect": { "def": 4 } }
+    ]
+  }
+}

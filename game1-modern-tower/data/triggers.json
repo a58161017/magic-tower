@@ -1,0 +1,244 @@
+{
+  "_schema": {
+    "trigger_types": {
+      "enter_floor": "玩家進入該樓層時自動觸發",
+      "step_on": "玩家踩到指定座標時觸發",
+      "interact_npc": "玩家互動 NPC（tile 200-299）時觸發",
+      "on_event": "系統事件發生時觸發（如怪物擊敗）",
+      "on_flag_change": "旗標變更時觸發"
+    },
+    "action_types": {
+      "dialog": "開啟對話（dialog_id 對應 dialogs.json）",
+      "set_flag": "設定旗標",
+      "give_item": "給予道具",
+      "battle": "觸發戰鬥（enemy_id 對應 monsters.json）",
+      "teleport": "傳送到指定位置",
+      "change_tile": "改變地圖格子"
+    }
+  },
+
+  "triggers": [
+    {
+      "id": "shopkeeper_interact",
+      "description": "1F 店長互動（首次=開場劇情，再訪=簡短對話，內部用 check_flag 分歧）",
+      "type": "interact_npc",
+      "floor": 1,
+      "npcId": "shop_owner",
+      "condition": null,
+      "actions": [
+        { "type": "dialog", "dialog_id": "shopkeeper" }
+      ]
+    },
+
+    {
+      "id": "floor_2_intro",
+      "description": "2F 網咖氛圍描述（進入樓層自動觸發）",
+      "type": "enter_floor",
+      "floor": 2,
+      "condition": { "not": { "flag": "visited_2f" } },
+      "actions": [
+        { "type": "dialog", "dialog_id": "floor_2_enter" }
+      ]
+    },
+
+    {
+      "id": "fortune_teller_interact",
+      "description": "3F 算命師互動",
+      "type": "interact_npc",
+      "floor": 3,
+      "npcId": "fortune_teller",
+      "condition": { "not": { "flag": "heard_fortune" } },
+      "actions": [
+        { "type": "dialog", "dialog_id": "fortune_teller_hint" }
+      ]
+    },
+
+    {
+      "id": "floor_4_intro",
+      "description": "4F 辦公大樓大廳氛圍（進入樓層自動觸發）",
+      "type": "enter_floor",
+      "floor": 4,
+      "condition": { "not": { "flag": "visited_4f" } },
+      "actions": [
+        { "type": "dialog", "dialog_id": "floor_4_enter" }
+      ]
+    },
+    {
+      "id": "vending_machine_interact",
+      "description": "4F 販賣機商店（可重複觸發）",
+      "type": "interact_npc",
+      "floor": 4,
+      "npcId": "vending_machine_4f",
+      "condition": null,
+      "actions": [
+        { "type": "dialog", "dialog_id": "shop_vending" }
+      ]
+    },
+
+    {
+      "id": "office_whisper",
+      "description": "5F 偷聽辦公室對話（踩到觸發點）",
+      "type": "step_on",
+      "floor": 5,
+      "position": [3, 5],
+      "condition": { "not": { "flag": "heard_office_whisper" } },
+      "actions": [
+        { "type": "dialog", "dialog_id": "floor_5_whisper" }
+      ]
+    },
+    {
+      "id": "encrypted_file_pickup",
+      "description": "5F 發現加密文件（踩到觸發點）",
+      "type": "step_on",
+      "floor": 5,
+      "position": [11, 10],
+      "condition": { "not": { "flag": "has_encrypted_file" } },
+      "actions": [
+        { "type": "dialog", "dialog_id": "encrypted_file" }
+      ]
+    },
+
+    {
+      "id": "floor_6_intro",
+      "description": "6F 銀行/法院氛圍（進入樓層自動觸發）",
+      "type": "enter_floor",
+      "floor": 6,
+      "condition": { "not": { "flag": "visited_6f" } },
+      "actions": [
+        { "type": "dialog", "dialog_id": "floor_6_enter" }
+      ]
+    },
+
+    {
+      "id": "detective_encounter",
+      "description": "7F 刑警盤問（踩到觸發點）",
+      "type": "step_on",
+      "floor": 7,
+      "position": [3, 5],
+      "condition": { "not": { "flag": "encountered_detective" } },
+      "actions": [
+        { "type": "dialog", "dialog_id": "floor_7_detective" }
+      ]
+    },
+    {
+      "id": "strange_patient_interact",
+      "description": "7F 詭異病患互動",
+      "type": "interact_npc",
+      "floor": 7,
+      "npcId": "strange_patient",
+      "condition": { "not": { "flag": "met_strange_patient" } },
+      "actions": [
+        { "type": "dialog", "dialog_id": "strange_patient" }
+      ]
+    },
+
+    {
+      "id": "aquarium_keeper_interact",
+      "description": "8F 水族館飼育員互動",
+      "type": "interact_npc",
+      "floor": 8,
+      "npcId": "aquarium_keeper",
+      "condition": { "not": { "flag": "met_aquarium_keeper" } },
+      "actions": [
+        { "type": "dialog", "dialog_id": "aquarium_keeper" }
+      ]
+    },
+    {
+      "id": "mutant_fish_monitor_trigger",
+      "description": "8F 監控螢幕互動（內部用 check_flag 分歧：有文件→解密，無文件→閃爍）",
+      "type": "interact_npc",
+      "floor": 8,
+      "npcId": "mutant_fish_monitor",
+      "condition": null,
+      "actions": [
+        { "type": "dialog", "dialog_id": "mutant_fish_monitor" }
+      ]
+    },
+
+    {
+      "id": "ufo_trigger",
+      "description": "9F 飛船登場（進入樓層自動觸發）",
+      "type": "enter_floor",
+      "floor": 9,
+      "condition": { "not": { "flag": "entered_ship" } },
+      "actions": [
+        { "type": "dialog", "dialog_id": "rooftop_ufo" }
+      ]
+    },
+
+    {
+      "id": "boss_dialog_trigger",
+      "description": "10F Boss 戰前對話（互動指揮官 NPC）",
+      "type": "interact_npc",
+      "floor": 10,
+      "npcId": "alien_commander_dialog",
+      "condition": { "not": { "flag": "boss_dialog_seen" } },
+      "actions": [
+        { "type": "dialog", "dialog_id": "boss_pre_battle" }
+      ]
+    },
+    {
+      "id": "boss_defeated_trigger",
+      "description": "Boss 擊敗後觸發結局",
+      "type": "on_event",
+      "event": "enemy_defeated",
+      "floor": 10,
+      "condition": { "all": [
+        { "flag": "boss_dialog_seen" },
+        { "not": { "flag": "game_clear" } }
+      ]},
+      "enemyId": 134,
+      "actions": [
+        { "type": "set_flag", "flag": "boss_defeated", "value": true },
+        { "type": "change_tile", "floor": 10, "position": [6, 7], "newTile": 0, "description": "移除鐵門，開啟通往傳送門的路" }
+      ]
+    },
+    {
+      "id": "ending_portal_trigger",
+      "description": "10F 結局傳送門（Boss 擊敗後踩到觸發點）",
+      "type": "step_on",
+      "floor": 10,
+      "position": [6, 7],
+      "condition": { "all": [
+        { "flag": "boss_defeated" },
+        { "not": { "flag": "game_clear" } }
+      ]},
+      "actions": [
+        { "type": "dialog", "dialog_id": "ending_portal" }
+      ]
+    }
+  ],
+
+  "_flag_reference": {
+    "description": "所有旗標的完整列表，供 engineer 參考",
+    "flags": {
+      "intro_played":            { "set_by": "shopkeeper (gp2 node)", "description": "1F 開場對話完成" },
+      "has_phone_app":           { "set_by": "shopkeeper (gp2 node)", "description": "獲得神秘手機 APP" },
+      "shopkeeper_attitude":     { "set_by": "shopkeeper (choice)", "values": ["hostile", "honest", "silent"], "description": "對店長的態度" },
+      "visited_2f":              { "set_by": "floor_2_enter", "description": "到過 2F" },
+      "heard_fortune":           { "set_by": "fortune_teller_hint", "description": "聽過算命師的預言" },
+      "used_vending":            { "set_by": "shop_vending", "description": "使用過販賣機" },
+      "visited_4f":              { "set_by": "floor_4_enter", "description": "到過 4F" },
+      "heard_office_whisper":    { "set_by": "floor_5_whisper", "description": "聽到辦公室竊竊私語" },
+      "heard_coworker_suspicion":{ "set_by": "floor_5_whisper (eavesdrop)", "description": "偷聽到同事懷疑新人不對勁" },
+      "has_encrypted_file":      { "set_by": "encrypted_file", "description": "獲得加密文件" },
+      "visited_6f":              { "set_by": "floor_6_enter", "description": "到過 6F" },
+      "encountered_detective":   { "set_by": "floor_7_detective", "description": "遇過刑警盤問" },
+      "detective_cooperated":    { "set_by": "floor_7_detective (cooperate)", "description": "配合刑警" },
+      "detective_let_pass":      { "set_by": "floor_7_detective (show_app)", "description": "出示 APP 後刑警放行" },
+      "met_strange_patient":     { "set_by": "strange_patient", "description": "與詭異病患對話" },
+      "confronted_patient":      { "set_by": "strange_patient (ask_human)", "description": "問病患是否為人類" },
+      "met_aquarium_keeper":     { "set_by": "aquarium_keeper", "description": "與水族館飼育員對話" },
+      "heard_keeper_dream":      { "set_by": "aquarium_keeper", "description": "聽到飼育員說門的夢" },
+      "truth_revealed":          { "set_by": "mutant_fish_monitor (d4 node)", "description": "加密文件解密完成" },
+      "saw_monitor_glitch":      { "set_by": "mutant_fish_monitor (no_file node)", "description": "看到螢幕閃過文字（無文件版）" },
+      "entered_ship":            { "set_by": "rooftop_ufo", "description": "進入外星飛船" },
+      "accepted_beam":           { "set_by": "rooftop_ufo (choice)", "description": "主動接受光束傳送" },
+      "resisted_beam":           { "set_by": "rooftop_ufo (choice)", "description": "抵抗光束傳送" },
+      "boss_dialog_seen":        { "set_by": "boss_pre_battle", "description": "看過 Boss 戰前對話" },
+      "boss_defeated":           { "set_by": "boss_defeated_trigger", "description": "擊敗最終 Boss" },
+      "game_clear":              { "set_by": "ending_portal", "description": "遊戲通關" },
+      "otherworld_gate_open":    { "set_by": "ending_portal", "description": "異世界傳送門開啟（續作伏筆）" }
+    }
+  }
+}

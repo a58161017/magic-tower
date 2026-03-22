@@ -1,0 +1,26 @@
+{
+  "name": "大樓販賣機",
+  "description": "辦公大樓裡的自動販賣機",
+  "basePrice": 25,
+  "priceIncrement": 25,
+  "options": [
+    {
+      "id": "shop_hp",
+      "name": "高級營養液",
+      "description": "回復800 HP",
+      "effect": { "hp": 800 }
+    },
+    {
+      "id": "shop_attack",
+      "name": "濃縮能量飲",
+      "description": "攻擊 +4",
+      "effect": { "atk": 4 }
+    },
+    {
+      "id": "shop_defense",
+      "name": "防護強化劑",
+      "description": "防禦 +4",
+      "effect": { "def": 4 }
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "_legend": {
+    "0": "空地（可通行）",
+    "W": "牆壁",
+    "P": "玩家起始位置",
+    "U": "上樓梯",
+    "D": "下樓梯",
+    "Y": "黃色門",
+    "B": "藍色門",
+    "R": "紅色門",
+    "h": "小血瓶（超商御飯糰）",
+    "H": "大血瓶（雞腿飯）",
+    "a": "攻擊寶石（能量飲料）",
+    "d": "防禦寶石（防彈咖啡）",
+    "1": "黃色鑰匙",
+    "2": "藍色鑰匙",
+    "3": "紅色鑰匙",
+    "A": "神秘手機APP",
+    "X": "神秘碎片",
+    "S": "商店（販賣機）",
+    "N": "NPC（劇情觸發）",
+    "monsters": "用怪物 id 表示（如 truant_kid, convenience_clerk 等）"
+  },
+
+  "floors": [
+    {
+      "floor": 1,
+      "name": "1F：便利商店",
+      "theme": "convenience_store",
+      "description": "明亮的便利商店，自動門、貨架走道、冷藏櫃。宅男被房東趕出後走進的第一個地方。",
+      "atmosphere": "warm",
+      "bgColor": "#FFF8E1",
+      "wallColor": "#8D6E63",
+      "floorColor": "#FFECB3",
+      "width": 11,
+      "height": 11,
+      "grid": [
+        ["W","W","W","W","W","W","W","W","W","W","W"],
+        ["W","P","0","0","W","h","0","1","W","h","W"],
+        ["W","0","W","0","W","0","W","0","W","0","W"],
+        ["W","0","W","convenience_clerk","Y","0","W","0","0","0","W"],
+        ["W","0","W","W","W","0","W","W","W","Y","W"],
+        ["W","0","0","0","0","0","0","0","0","0","W"],
+        ["W","truant_kid","W","W","W","Y","W","W","W","0","W"],
+        ["W","0","W","h","W","convenience_clerk","W","a","W","0","W"],
+        ["W","1","W","0","W","0","W","0","W","truant_kid","W"],
+        ["W","0","0","0","0","N","0","0","0","0","W"],
+        ["W","W","W","W","W","U","W","W","W","W","W"]
+      ],
+      "npcs": [
+        {
+          "id": "shop_owner",
+          "name": "神秘店長",
+          "position": [5, 9],
+          "dialogue": [
+            "你是...新來的？",
+            "看你的樣子，應該是被趕出來的吧。",
+            "拿著這個。（遞出手機）",
+            "這棟大樓的頂樓有你需要的東西。",
+            "上去就知道了。別問為什麼。"
+          ],
+          "givesItem": "mysterious_app",
+          "storyEvent": "opening"
+        }
+      ],
+      "events": [
+        {
+          "trigger": "enter_floor",
+          "type": "dialogue",
+          "text": "（推開便利商店的自動門，冷氣迎面而來。）\n（至少...這裡比外面涼。）"
+        }
+      ]
+    },
+
+    {
+      "floor": 2,
+      "name": "2F：網咖",
+      "theme": "internet_cafe",
+      "description": "昏暗的網咖，電腦桌隔間、油膩桌面、散落的飲料杯。宅男曾經的舒適區。",
+      "atmosphere": "warm_dim",
+      "bgColor": "#37474F",
+      "wallColor": "#263238",
+      "floorColor": "#455A64",
+      "width": 11,
+      "height": 11,
+      "grid": [
+        ["W","W","W","W","W","D","W","W","W","W","W"],
+        ["W","0","0","delivery_driver","W","0","W","1","0","h","W"],
+        ["W","0","W","W","W","0","W","W","W","0","W"],
+        ["W","0","0","0","0","0","0","0","0","0","W"],
+        ["W","W","W","Y","W","0","W","Y","W","W","W"],
+        ["W","d","0","0","W","0","W","0","0","a","W"],
+        ["W","W","W","0","W","0","W","0","W","W","W"],
+        ["W","h","0","0","0","0","0","0","0","h","W"],
+        ["W","0","W","W","W","Y","W","W","W","0","W"],
+        ["W","truant_kid","W","internet_cafe_owner","0","0","0","delivery_driver","W","1","W"],
+        ["W","W","W","W","W","U","W","W","W","W","W"]
+      ],
+      "npcs": [],
+      "events": [
+        {
+          "trigger": "enter_floor",
+          "type": "dialogue",
+          "text": "（熟悉的鍵盤敲擊聲和散熱風扇的嗡嗡聲...）\n（以前我可以在這種地方待一整天。）\n（但現在不行了。得繼續往上。）"
+        },
+        {
+          "trigger": "defeat_internet_cafe_owner",
+          "type": "dialogue",
+          "text": "網咖老闆：「時間到了！出去！」\n（...又被趕走了。這種事我已經很習慣了。）"
+        }
+      ]
+    },
+
+    {
+      "floor": 3,
+      "name": "3F：夜市小吃街",
+      "theme": "night_market",
+      "description": "擁擠的夜市，攤位林立、蒸氣瀰漫、霓虹燈招牌閃爍。鑰匙管理的關鍵教學層。",
+      "atmosphere": "warm_neon",
+      "bgColor": "#1A237E",
+      "wallColor": "#0D47A1",
+      "floorColor": "#283593",
+      "width": 11,
+      "height": 11,
+      "grid": [
+        ["W","W","W","W","W","D","W","W","W","W","W"],
+        ["W","0","delivery_driver","0","W","0","W","0","bento_auntie","H","W"],
+        ["W","0","W","0","W","0","Y","0","W","0","W"],
+        ["W","1","W","0","0","0","W","0","W","a","W"],
+        ["W","W","W","W","Y","0","W","Y","W","W","W"],
+        ["W","h","0","0","W","0","W","0","0","0","W"],
+        ["W","0","W","W","W","0","W","W","W","0","W"],
+        ["W","0","Y","delivery_driver","0","0","0","truant_kid","Y","0","W"],
+        ["W","0","W","W","W","0","W","W","W","0","W"],
+        ["W","1","0","0","W","N","W","d","0","X","W"],
+        ["W","W","W","W","W","U","W","W","W","W","W"]
+      ],
+      "npcs": [
+        {
+          "id": "fortune_teller",
+          "name": "算命攤老闆",
+          "position": [5, 9],
+          "dialogue": [
+            "嘿，年輕人，來算個命？",
+            "（盯著你看了很久）",
+            "...有意思。",
+            "你的命格...不屬於這裡。",
+            "什麼意思？我也不知道。牌是這樣說的。",
+            "繼續往上走吧。答案不在這裡。"
+          ],
+          "storyEvent": "fortune_hint"
+        }
+      ],
+      "events": [
+        {
+          "trigger": "enter_floor",
+          "type": "dialogue",
+          "text": "（油煙味、叫賣聲、霓虹燈。）\n（夜市。我最討厭人多的地方。）\n（但這裡的門好多...鑰匙不夠開全部。得想清楚開哪扇。）"
+        },
+        {
+          "trigger": "defeat_bento_auntie",
+          "type": "dialogue",
+          "text": "便當店戰鬥阿姨：「死囝仔！不買便當還在這裡亂！」\n（...阿姨的菜刀真的不是開玩笑的。）"
+        }
+      ],
+      "_design_notes": {
+        "key_economy": "本層有 2 把黃鑰匙，但有 4 扇黃門。玩家必須選擇只開其中 2 扇。",
+        "optimal_path": "建議路線：先拿左下鑰匙 → 開中間門拿攻擊寶石 → 打外送員 → 拿右下防禦寶石",
+        "trap_path": "右上的便當店阿姨守著大血瓶，但以初期屬性打她代價很高，建議後期回來",
+        "story_item": "右下角有第一個神秘碎片(X)，收集品"
+      }
+    }
+  ],
+
+  "floorPlan": {
+    "_comment": "完整 10 層規劃（後續擴展用）",
+    "4": {
+      "name": "4F：辦公大樓大廳",
+      "theme": "office_lobby",
+      "atmosphere": "cold_formal",
+      "newMechanic": "商店系統（大樓販賣機）",
+      "status": "planned"
+    },
+    "5": {
+      "name": "5F：辦公室樓層",
+      "theme": "office_floor",
+      "atmosphere": "cold_oppressive",
+      "newMechanic": "路線分支（不同部門）",
+      "storyEvent": "加密文件",
+      "status": "planned"
+    },
+    "6": {
+      "name": "6F：銀行 / 法院",
+      "theme": "bank_court",
+      "atmosphere": "cold_institutional",
+      "newMechanic": "藍色門卡系統",
+      "status": "planned"
+    },
+    "7": {
+      "name": "7F：警局 / 醫院",
+      "theme": "police_hospital",
+      "atmosphere": "tense",
+      "newMechanic": "高難度路線規劃",
+      "storyEvent": "詭異病患",
+      "status": "planned"
+    },
+    "8": {
+      "name": "8F：水族館",
+      "theme": "aquarium",
+      "atmosphere": "eerie_beautiful",
+      "newMechanic": "特殊道具、劇情轉折",
+      "storyEvent": "文件解密 + 變異生物",
+      "status": "planned"
+    },
+    "9": {
+      "name": "9F：頂樓天台 → 飛船內部",
+      "theme": "rooftop_spaceship",
+      "atmosphere": "scifi_shock",
+      "newMechanic": "外星人登場",
+      "storyEvent": "UFO + 傳送",
+      "status": "planned"
+    },
+    "10": {
+      "name": "10F：外星指揮艦橋",
+      "theme": "alien_bridge",
+      "atmosphere": "scifi_alien",
+      "newMechanic": "Boss戰 + 傳送門伏筆",
+      "storyEvent": "最終真相揭露",
+      "status": "planned"
+    }
+  }
+}

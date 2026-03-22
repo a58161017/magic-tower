@@ -1,0 +1,611 @@
+{
+  "_schema": {
+    "node_types": {
+      "text": "普通對話節點，自動推進到 next",
+      "choice": "分支選擇，choices 陣列包含選項",
+      "shop_menu": "觸發商店介面",
+      "set_flag": "設定旗標後推進",
+      "check_flag": "根據旗標條件分歧",
+      "battle": "觸發戰鬥",
+      "end": "對話結束"
+    },
+    "fields": {
+      "id": "節點 ID",
+      "speaker": "說話者（主角/系統/NPC名稱），省略則沿用 dialog 的 speaker",
+      "text": "對話文字",
+      "next": "下一個節點 ID，'end' 表示結束",
+      "choices": "分支選項陣列 [{ text, next, setFlag?, condition? }]",
+      "setFlag": "觸發時設定旗標 { key: value }",
+      "condition": "顯示此節點的前提條件（FlagSystem 格式）",
+      "effect": "觸發效果 { giveItem?, heal?, removeNpc? }"
+    }
+  },
+
+  "shopkeeper": {
+    "id": "shopkeeper",
+    "speaker": "神秘店長",
+    "location": "1F 便利商店",
+    "nodes": [
+      {
+        "id": "start",
+        "type": "check_flag",
+        "condition": { "flag": "intro_played" },
+        "ifTrue": "revisit",
+        "ifFalse": "intro_start"
+      },
+
+      { "id": "intro_start", "speaker": "主角", "text": "（推開便利商店的自動門，冷氣迎面而來。）", "next": "i1" },
+      { "id": "i1", "speaker": "主角", "text": "（至少……這裡比外面涼。）", "next": "i2" },
+      { "id": "i2", "text": "……", "next": "i3" },
+      { "id": "i3", "text": "你是……新來的？", "next": "i4" },
+      { "id": "i4", "speaker": "主角", "text": "……什麼意思。", "next": "i5" },
+      { "id": "i5", "text": "看你的樣子，應該是被趕出來的吧。", "next": "i6" },
+      { "id": "i6", "text": "欠房租？還是被家人放棄了？", "next": "choice1" },
+      {
+        "id": "choice1",
+        "type": "choice",
+        "speaker": "主角",
+        "text": "（……要怎麼回答？）",
+        "choices": [
+          { "text": "關你什麼事。", "next": "hostile", "setFlag": { "shopkeeper_attitude": "hostile" } },
+          { "text": "……都有吧。", "next": "honest", "setFlag": { "shopkeeper_attitude": "honest" } },
+          { "text": "（沉默）", "next": "silent", "setFlag": { "shopkeeper_attitude": "silent" } }
+        ]
+      },
+      { "id": "hostile", "text": "（笑了）脾氣不小。難怪會被趕出來。", "next": "give_phone" },
+      { "id": "honest", "text": "……至少你還誠實。", "next": "give_phone" },
+      { "id": "silent", "text": "（看了你一眼）不想說就算了。", "next": "give_phone" },
+      { "id": "give_phone", "text": "（從口袋裡掏出一支手機）", "next": "gp1" },
+      { "id": "gp1", "text": "拿著這個。", "next": "gp2" },
+      { "id": "gp2", "speaker": "系統", "text": "【獲得道具：神秘手機 APP】", "effect": { "giveItem": "mysterious_app" }, "next": "gp3", "setFlag": { "intro_played": true, "has_phone_app": true } },
+      { "id": "gp3", "speaker": "主角", "text": "……這什麼？", "next": "gp4" },
+      { "id": "gp4", "text": "這棟大樓的頂樓——有你需要的東西。", "next": "gp5" },
+      { "id": "gp5", "text": "上去就知道了。", "next": "gp6" },
+      { "id": "gp6", "text": "別問為什麼。", "next": "gp7" },
+      { "id": "gp7", "speaker": "主角", "text": "（……我為什麼要聽一個陌生人的話？）", "next": "gp8" },
+      { "id": "gp8", "speaker": "主角", "text": "（但反正我也沒地方去了。）", "next": "end" },
+
+      { "id": "revisit", "text": "還活著啊。", "next": "rv1" },
+      {
+        "id": "rv1",
+        "type": "check_flag",
+        "condition": { "flag": "truth_revealed" },
+        "ifTrue": "knows_truth",
+        "ifFalse": "normal"
+      },
+      { "id": "normal", "text": "繼續往上吧。頂樓在等你。", "next": "end" },
+      { "id": "knows_truth", "speaker": "主角", "text": "……你到底是誰？你也是他們的人嗎？", "next": "kt2" },
+      { "id": "kt2", "text": "（微笑）你覺得呢？", "next": "kt3" },
+      { "id": "kt3", "text": "有些問題的答案，不在這裡。", "next": "kt4" },
+      { "id": "kt4", "speaker": "主角", "text": "（……他的笑容跟那些偽裝體不一樣。但也不像普通人。）", "next": "end" }
+    ]
+  },
+
+  "floor_2_enter": {
+    "id": "floor_2_enter",
+    "speaker": "系統",
+    "location": "2F 網咖",
+    "triggerOnce": true,
+    "onComplete": { "setFlag": { "visited_2f": true } },
+    "nodes": [
+      { "id": "start", "speaker": "主角", "text": "（熟悉的鍵盤敲擊聲和散熱風扇的嗡嗡聲……）", "next": "n1" },
+      { "id": "n1", "speaker": "主角", "text": "（網咖。以前我可以在這種地方待一整天。）", "next": "n2" },
+      { "id": "n2", "speaker": "主角", "text": "（但現在不行了。得繼續往上。）", "next": "end" }
+    ]
+  },
+
+  "fortune_teller_hint": {
+    "id": "fortune_teller_hint",
+    "speaker": "算命攤老闆",
+    "location": "3F 夜市小吃街",
+    "triggerOnce": true,
+    "onComplete": { "setFlag": { "heard_fortune": true } },
+    "nodes": [
+      { "id": "start", "text": "嘿——年輕人，來算個命？", "next": "choice1" },
+      {
+        "id": "choice1",
+        "type": "choice",
+        "speaker": "主角",
+        "text": "（夜市攤位前坐著一個老人，桌上擺著塔羅牌。）",
+        "choices": [
+          { "text": "不用了，我不信這些。", "next": "refuse" },
+          { "text": "……好吧，反正免費。", "next": "accept" }
+        ]
+      },
+      { "id": "refuse", "text": "免費的。就當聊天。", "next": "read_cards" },
+      { "id": "accept", "text": "（笑了）很少有年輕人這麼乾脆。", "next": "read_cards" },
+      { "id": "read_cards", "text": "（從桌上拿起一副牌，翻了三張）", "next": "n4" },
+      { "id": "n4", "text": "……", "next": "n5" },
+      { "id": "n5", "text": "（盯著你看了很久）", "next": "n6" },
+      { "id": "n6", "text": "……有意思。", "next": "n7" },
+      { "id": "n7", "speaker": "主角", "text": "什麼？", "next": "n8" },
+      { "id": "n8", "text": "你的命格……不屬於這裡。", "next": "n9" },
+      { "id": "n9", "speaker": "主角", "text": "不屬於這裡是什麼意思？", "next": "check_file" },
+      {
+        "id": "check_file",
+        "type": "check_flag",
+        "condition": { "flag": "has_encrypted_file" },
+        "ifTrue": "has_file_branch",
+        "ifFalse": "n10"
+      },
+      { "id": "has_file_branch", "speaker": "主角", "text": "（等等——我手上有那份加密文件。也許他知道些什麼。）", "next": "ask_file" },
+      { "id": "ask_file", "speaker": "主角", "text": "你……你是不是知道什麼？我手上有份奇怪的文件——", "next": "af2" },
+      { "id": "af2", "text": "（表情變了。從隨意變成嚴肅。）", "next": "af3" },
+      { "id": "af3", "text": "……你果然不一樣。", "next": "af4" },
+      { "id": "af4", "text": "那份東西——帶上去。到了那裡自然會解開。", "next": "n12" },
+      { "id": "n10", "text": "什麼意思？我也不知道。牌是這樣說的。", "next": "n11" },
+      { "id": "n11", "text": "不過……", "next": "n12" },
+      { "id": "n12", "text": "繼續往上走吧。答案不在這裡。", "next": "n13" },
+      { "id": "n13", "speaker": "主角", "text": "（又是叫我往上走……這些人到底知道什麼？）", "next": "end" }
+    ]
+  },
+
+  "shop_vending": {
+    "id": "shop_vending",
+    "speaker": "系統",
+    "location": "4F 辦公大樓大廳",
+    "repeatable": true,
+    "nodes": [
+      { "id": "start", "speaker": "系統", "text": "【大樓販賣機】", "next": "n1" },
+      {
+        "id": "n1",
+        "type": "check_flag",
+        "condition": { "flag": "used_vending" },
+        "ifTrue": "returning",
+        "ifFalse": "first_time"
+      },
+      { "id": "first_time", "speaker": "主角", "text": "（販賣機？這裡的東西看起來不太一般……）", "next": "shop", "setFlag": { "used_vending": true } },
+      { "id": "returning", "speaker": "主角", "text": "（販賣機。看看有什麼可以買的。）", "next": "shop" },
+      { "id": "shop", "type": "shop_menu", "next": "end" }
+    ]
+  },
+
+  "floor_4_enter": {
+    "id": "floor_4_enter",
+    "speaker": "系統",
+    "location": "4F 辦公大樓大廳",
+    "triggerOnce": true,
+    "onComplete": { "setFlag": { "visited_4f": true } },
+    "nodes": [
+      { "id": "start", "speaker": "主角", "text": "（大理石地板、挑高大廳、玻璃電梯門。）", "next": "n1" },
+      { "id": "n1", "speaker": "主角", "text": "（跟樓下的夜市完全不同的世界。）", "next": "n2" },
+      { "id": "n2", "speaker": "主角", "text": "（西裝筆挺的人來來去去……他們看我的眼神——）", "next": "n3" },
+      { "id": "n3", "speaker": "主角", "text": "（就像在看一隻闖進辦公室的流浪貓。）", "next": "n4" },
+      { "id": "n4", "speaker": "主角", "text": "（……我最討厭這種感覺。）", "next": "end" }
+    ]
+  },
+
+  "floor_5_whisper": {
+    "id": "floor_5_whisper",
+    "speaker": "系統",
+    "location": "5F 辦公室",
+    "triggerOnce": true,
+    "onComplete": { "setFlag": { "heard_office_whisper": true } },
+    "nodes": [
+      { "id": "start", "speaker": "主角", "text": "（走過茶水間時，聽到有人在小聲說話。）", "next": "n1" },
+      { "id": "n1", "speaker": "???", "text": "「頂樓的異常現象越來越頻繁了……」", "next": "n2" },
+      { "id": "n2", "speaker": "???", "text": "「上面那些人不讓我們上去。說是『設備維護』。」", "next": "n3" },
+      { "id": "n3", "speaker": "???", "text": "「你信嗎？設備維護要做三個月？」", "next": "n4" },
+      { "id": "n4", "speaker": "主角", "text": "（他們在說頂樓的事……）", "next": "choice1" },
+      {
+        "id": "choice1",
+        "type": "choice",
+        "speaker": "主角",
+        "text": "（要出去搭話嗎？）",
+        "choices": [
+          { "text": "走出去詢問", "next": "ask" },
+          { "text": "繼續偷聽", "next": "eavesdrop" },
+          { "text": "裝作沒聽到，離開", "next": "leave" }
+        ]
+      },
+      { "id": "ask", "speaker": "???", "text": "（兩個人看到你，立刻閉嘴了。）", "next": "ask2" },
+      { "id": "ask2", "speaker": "???", "text": "你是哪個部門的？這裡不能閒逛。", "next": "ask3" },
+      { "id": "ask3", "speaker": "主角", "text": "（……算了。他們不會告訴我的。）", "next": "end" },
+      { "id": "eavesdrop", "speaker": "???", "text": "「而且你有沒有覺得……新來的那幾個同事，說話方式很奇怪？」", "next": "ev2" },
+      { "id": "ev2", "speaker": "???", "text": "「太客氣了。每句話都像在背劇本。」", "next": "ev3", "setFlag": { "heard_coworker_suspicion": true } },
+      { "id": "ev3", "speaker": "主角", "text": "（說話像在背劇本……跟 1 樓那個超商店員一樣？）", "next": "ev4" },
+      { "id": "ev4", "speaker": "主角", "text": "（不對勁。越來越不對勁了。）", "next": "end" },
+      { "id": "leave", "speaker": "主角", "text": "（不關我的事。繼續走吧。）", "next": "end" }
+    ]
+  },
+
+  "encrypted_file": {
+    "id": "encrypted_file",
+    "speaker": "系統",
+    "location": "5F 辦公室",
+    "triggerOnce": true,
+    "onComplete": { "setFlag": { "has_encrypted_file": true } },
+    "nodes": [
+      { "id": "start", "speaker": "主角", "text": "（辦公桌上有一台還亮著的電腦……）", "next": "n1" },
+      { "id": "n1", "speaker": "主角", "text": "（螢幕上是一份文件，但全是亂碼。）", "next": "choice1" },
+      {
+        "id": "choice1",
+        "type": "choice",
+        "speaker": "主角",
+        "text": "（要仔細看嗎？）",
+        "choices": [
+          { "text": "試著閱讀文件", "next": "read_file" },
+          { "text": "用手機 APP 掃描", "next": "scan_file", "condition": { "flag": "has_phone_app" } }
+        ]
+      },
+      { "id": "read_file", "speaker": "主角", "text": "（肉眼看不出什麼。都是亂碼。）", "next": "n2" },
+      { "id": "scan_file", "speaker": "系統", "text": "【APP 偵測到加密資料流……自動擷取中】", "next": "n2" },
+      { "id": "n2", "speaker": "系統", "text": "【發現加密文件】", "next": "n3" },
+      { "id": "n3", "speaker": "系統", "text": "內容片段：$#@!kx7... T-H-E-Y ... 4r3 ... #@!$...", "next": "n4" },
+      { "id": "n4", "speaker": "主角", "text": "（看不懂。不過手機 APP 有反應了。）", "next": "n5" },
+      { "id": "n5", "speaker": "系統", "text": "【獲得道具：加密文件】", "effect": { "giveItem": "encrypted_file" }, "next": "n6" },
+      { "id": "n6", "speaker": "系統", "text": "【APP 提示：加密文件已儲存。需要解密金鑰。】", "next": "n7" },
+      { "id": "n7", "speaker": "系統", "text": "【提示：解密信號可能來自生物電磁場異常區域。】", "next": "n8" },
+      { "id": "n8", "speaker": "主角", "text": "（生物電磁場異常……什麼意思？）", "next": "n9" },
+      { "id": "n9", "speaker": "主角", "text": "（繼續往上看看吧。）", "next": "end" }
+    ]
+  },
+
+  "floor_6_enter": {
+    "id": "floor_6_enter",
+    "speaker": "系統",
+    "location": "6F 銀行 / 法院",
+    "triggerOnce": true,
+    "onComplete": { "setFlag": { "visited_6f": true } },
+    "nodes": [
+      { "id": "start", "speaker": "主角", "text": "（號碼牌機、等候區的塑膠椅、冰冷的大理石櫃檯。）", "next": "n1" },
+      { "id": "n1", "speaker": "主角", "text": "（銀行。我這輩子最討厭的地方之一。）", "next": "n2" },
+      { "id": "n2", "speaker": "主角", "text": "（每次進來，都覺得自己是在被審判。）", "next": "n3" },
+      { "id": "n3", "speaker": "主角", "text": "（「您的餘額不足」「您的信用評分不達標」「請下次再來」）", "next": "n4" },
+      { "id": "n4", "speaker": "主角", "text": "（……這些門比樓下的門更難開。需要更高等級的門禁卡。）", "next": "end" }
+    ]
+  },
+
+  "floor_7_detective": {
+    "id": "floor_7_detective",
+    "speaker": "系統",
+    "location": "7F 警局",
+    "triggerOnce": true,
+    "onComplete": { "setFlag": { "encountered_detective": true } },
+    "nodes": [
+      { "id": "start", "speaker": "系統", "text": "【你走進了警局區域。一個刑警攔住了你。】", "next": "n1" },
+      { "id": "n1", "speaker": "請配合調查的刑警", "text": "站住。你是哪裡的人？", "next": "n2" },
+      { "id": "n2", "speaker": "請配合調查的刑警", "text": "這一層是管制區域。沒有許可不能進入。", "next": "choice1" },
+      {
+        "id": "choice1",
+        "type": "choice",
+        "speaker": "主角",
+        "text": "（刑警擋住了去路……）",
+        "choices": [
+          { "text": "配合——我只是路過的。", "next": "cooperate" },
+          { "text": "硬闖——讓開。", "next": "confront" },
+          { "text": "（拿出手機 APP 給他看）", "next": "show_app", "condition": { "flag": "has_phone_app" } }
+        ]
+      },
+      { "id": "cooperate", "speaker": "請配合調查的刑警", "text": "路過？穿成這樣路過警局？", "next": "co2" },
+      { "id": "co2", "speaker": "請配合調查的刑警", "text": "（上下打量了你）……行，我信你。但別亂跑。", "next": "co3", "setFlag": { "detective_cooperated": true } },
+      { "id": "co3", "speaker": "主角", "text": "（配合比較保險。雖然他看起來也怪怪的。）", "next": "end" },
+      { "id": "confront", "speaker": "請配合調查的刑警", "text": "（瞇眼）態度不好啊。", "next": "battle_warning" },
+      { "id": "show_app", "speaker": "請配合調查的刑警", "text": "（盯著手機螢幕看了幾秒，表情微妙地變了。）", "next": "sa2" },
+      { "id": "sa2", "speaker": "請配合調查的刑警", "text": "……你從哪裡拿到這個的？", "next": "sa3" },
+      { "id": "sa3", "speaker": "主角", "text": "一樓的店長給我的。", "next": "sa4" },
+      { "id": "sa4", "speaker": "請配合調查的刑警", "text": "（沉默了一會兒）……走吧。但別怪我沒提醒你。", "next": "sa5", "setFlag": { "detective_let_pass": true } },
+      { "id": "sa5", "speaker": "主角", "text": "（他看到 APP 的反應……他知道什麼？）", "next": "end" },
+      { "id": "battle_warning", "speaker": "系統", "text": "【看起來無法用言語通過。只能硬闖了。】", "next": "end" }
+    ]
+  },
+
+  "strange_patient": {
+    "id": "strange_patient",
+    "speaker": "詭異病患",
+    "location": "7F 警局 / 醫院",
+    "triggerOnce": true,
+    "onComplete": { "setFlag": { "met_strange_patient": true } },
+    "nodes": [
+      { "id": "start", "speaker": "主角", "text": "（這個人坐在走廊的椅子上，一動也不動。）", "next": "n1" },
+      { "id": "n1", "text": "……你好。", "next": "n2" },
+      { "id": "n2", "speaker": "主角", "text": "（他的聲音聽起來很不自然……像是在模仿「問候」這個動作。）", "next": "n3" },
+      { "id": "n3", "text": "今天天氣很好。攝氏 23.7 度。濕度 62.4%。", "next": "n4" },
+      { "id": "n4", "speaker": "主角", "text": "（……誰會這樣講話？）", "next": "choice1" },
+      {
+        "id": "choice1",
+        "type": "choice",
+        "speaker": "主角",
+        "text": "（要跟他說話嗎？）",
+        "choices": [
+          { "text": "你是病患嗎？", "next": "ask_patient" },
+          { "text": "你……是人類嗎？", "next": "ask_human", "condition": { "any": [{ "flag": "has_encrypted_file" }, { "flag": "heard_coworker_suspicion" }] } },
+          { "text": "（不理他，離開）", "next": "leave" }
+        ]
+      },
+      { "id": "ask_patient", "text": "病患？（歪頭）是的。我是病患。我在等待治療。", "next": "n5" },
+      { "id": "ask_human", "text": "（停頓了很久。瞳孔像是微微變了顏色。）", "next": "ah2", "setFlag": { "confronted_patient": true } },
+      { "id": "ah2", "text": "……什麼是「人類」？", "next": "ah3" },
+      { "id": "ah3", "speaker": "主角", "text": "（他反問我。而且他的眼睛——剛才是棕色的，現在帶了一點灰。）", "next": "n5" },
+      { "id": "leave", "speaker": "主角", "text": "（直覺告訴我不要跟這個人待太久。）", "next": "end" },
+      { "id": "n5", "text": "你在往上走嗎？", "next": "n6" },
+      { "id": "n6", "text": "上面……很有趣。", "next": "n7" },
+      { "id": "n7", "text": "（他笑了。但那個笑容不像是人類會有的表情。）", "next": "n8" },
+      { "id": "n8", "speaker": "主角", "text": "（……這些真的都是人嗎？）", "next": "end" }
+    ]
+  },
+
+  "aquarium_keeper": {
+    "id": "aquarium_keeper",
+    "speaker": "水族館飼育員",
+    "location": "8F 水族館",
+    "triggerOnce": true,
+    "onComplete": { "setFlag": { "met_aquarium_keeper": true } },
+    "nodes": [
+      { "id": "start", "speaker": "主角", "text": "（水族館……為什麼一個遊客都沒有？）", "next": "n1" },
+      { "id": "n1", "speaker": "主角", "text": "（藍色的光線照在水槽上，安靜得不正常。）", "next": "n2" },
+      { "id": "n2", "text": "你也看到了對吧？", "next": "n3" },
+      { "id": "n3", "speaker": "主角", "text": "！……你是誰？", "next": "n4" },
+      { "id": "n4", "text": "我是這裡的飼育員。或者說……曾經是。", "next": "n5" },
+      { "id": "n5", "text": "從上個月開始，牠們就變了。", "next": "n6" },
+      { "id": "n6", "speaker": "主角", "text": "變了？什麼意思？", "next": "n7" },
+      { "id": "n7", "text": "你自己去看。那邊的水槽。", "next": "n8" },
+      { "id": "n8", "text": "有些魚……長了不該有的東西。", "next": "n9" },
+      { "id": "n9", "text": "多出來的眼睛。多出來的鰭。顏色不對的血管。", "next": "n10" },
+      { "id": "n10", "text": "不只是魚。連珊瑚都在動——朝著同一個方向。", "next": "n11" },
+      { "id": "n11", "text": "朝著上面。", "next": "n12" },
+      { "id": "n12", "speaker": "主角", "text": "……", "next": "n13" },
+      { "id": "n13", "text": "頂樓——", "next": "n14" },
+      { "id": "n14", "text": "不要上去。", "next": "choice1" },
+      {
+        "id": "choice1",
+        "type": "choice",
+        "speaker": "主角",
+        "text": "（為什麼所有人都要我去頂樓，只有他叫我不要去？）",
+        "choices": [
+          { "text": "為什麼？你知道上面有什麼嗎？", "next": "ask_why" },
+          { "text": "我必須上去。", "next": "must_go" }
+        ]
+      },
+      { "id": "ask_why", "text": "因為……我上去過。", "next": "n16" },
+      { "id": "must_go", "text": "（看著你，眼神從擔心變成了釋然。）", "next": "mg2" },
+      { "id": "mg2", "text": "……你跟其他人不一樣。也許你可以。", "next": "n16" },
+      { "id": "n16", "text": "（他捲起袖子。手臂上有一道奇怪的痕跡，像是燒傷，又像是某種發光的印記。）", "next": "n17" },
+      { "id": "n17", "text": "我是唯一一個活著回來的。", "next": "n18" },
+      { "id": "n18", "text": "他們對我做了什麼，我不記得了。只剩下這個。", "next": "n19" },
+      { "id": "n19", "text": "還有一個夢。反覆做的夢。", "next": "n20" },
+      { "id": "n20", "text": "夢裡有一扇門。門的另一邊——不是這個世界。", "next": "n21", "setFlag": { "heard_keeper_dream": true } },
+      { "id": "n21", "speaker": "主角", "text": "（……）", "next": "n22" },
+      { "id": "n22", "speaker": "主角", "text": "（但我還是要上去。我沒有別的地方可去了。）", "next": "end" }
+    ]
+  },
+
+  "mutant_fish_monitor": {
+    "id": "mutant_fish_monitor",
+    "speaker": "系統",
+    "location": "8F 水族館",
+    "triggerOnce": true,
+    "nodes": [
+      {
+        "id": "start",
+        "type": "check_flag",
+        "condition": { "flag": "has_encrypted_file" },
+        "ifTrue": "has_file",
+        "ifFalse": "no_file"
+      },
+
+      { "id": "has_file", "speaker": "主角", "text": "（水槽旁邊的監控螢幕在閃爍——不對，是手機 APP 在震動。）", "next": "d1" },
+      { "id": "d1", "speaker": "系統", "text": "【APP 偵測到生物電磁異常信號——與加密金鑰特徵吻合】", "next": "d2" },
+      { "id": "d2", "speaker": "系統", "text": "【自動解密中……】", "next": "d3" },
+      { "id": "d3", "speaker": "系統", "text": "██████████████████ 100%", "next": "d4" },
+      { "id": "d4", "speaker": "系統", "text": "【解密完成】", "next": "d5", "setFlag": { "truth_revealed": true } },
+      { "id": "d5", "speaker": "系統", "text": "───────────────────", "next": "d6" },
+      { "id": "d6", "speaker": "系統", "text": "INTERNAL MEMO — CLASSIFIED", "next": "d7" },
+      { "id": "d7", "speaker": "系統", "text": "Subject: Observation Post Status", "next": "d8" },
+      { "id": "d8", "speaker": "系統", "text": "\"Integration phase is 94% complete.\"", "next": "d9" },
+      { "id": "d9", "speaker": "系統", "text": "\"Remaining 6% shows anomalous resistance.\"", "next": "d10" },
+      { "id": "d10", "speaker": "系統", "text": "\"They are already here.\"", "next": "d11" },
+      { "id": "d11", "speaker": "系統", "text": "\"The door is almost ready.\"", "next": "d12" },
+      { "id": "d12", "speaker": "系統", "text": "───────────────────", "next": "d13" },
+      { "id": "d13", "speaker": "主角", "text": "……他們已經在這裡了。", "next": "branch" },
+      {
+        "id": "branch",
+        "type": "check_flag",
+        "condition": { "flag": "confronted_patient" },
+        "ifTrue": "connected",
+        "ifFalse": "basic_reaction"
+      },
+      { "id": "connected", "speaker": "主角", "text": "（7 樓那個「病患」——他的瞳孔變色。那不是人類。）", "next": "c2" },
+      { "id": "c2", "speaker": "主角", "text": "（「融合階段完成 94%」……他們在把人類替換掉？）", "next": "c3" },
+      { "id": "c3", "speaker": "主角", "text": "（那個「6% 的異常抗性」——）", "next": "c4" },
+      { "id": "c4", "speaker": "主角", "text": "（是我嗎？）", "next": "final" },
+      { "id": "basic_reaction", "speaker": "主角", "text": "（7 樓那個病患。1 樓的超商店員——說話方式太精確。）", "next": "br2" },
+      { "id": "br2", "speaker": "主角", "text": "（他們……不是人類？）", "next": "br3" },
+      { "id": "br3", "speaker": "主角", "text": "（如果這份文件說的是真的——）", "next": "final" },
+      { "id": "final", "speaker": "主角", "text": "（那頂樓到底有什麼？那扇「門」又是什麼？）", "next": "end" },
+
+      { "id": "no_file", "speaker": "主角", "text": "（水槽旁邊的監控螢幕在閃爍。）", "next": "nf1", "setFlag": { "saw_monitor_glitch": true } },
+      { "id": "nf1", "speaker": "主角", "text": "（螢幕上快速閃過一行文字，然後就恢復正常了。）", "next": "nf2" },
+      { "id": "nf2", "speaker": "系統", "text": "\"...already here...\"", "next": "nf3" },
+      { "id": "nf3", "speaker": "主角", "text": "（……什麼？已經看不到了。）", "next": "nf4" },
+      { "id": "nf4", "speaker": "主角", "text": "（也許只是螢幕故障。也許不是。）", "next": "end" }
+    ]
+  },
+
+  "rooftop_ufo": {
+    "id": "rooftop_ufo",
+    "speaker": "系統",
+    "location": "9F 頂樓天台",
+    "triggerOnce": true,
+    "onComplete": { "setFlag": { "entered_ship": true } },
+    "nodes": [
+      { "id": "start", "speaker": "主角", "text": "（推開鐵門，走上天台。）", "next": "n1" },
+      { "id": "n1", "speaker": "主角", "text": "（風很大。）", "next": "n2" },
+      { "id": "n2", "speaker": "主角", "text": "（然後我看到了——）", "next": "n3" },
+      { "id": "n3", "speaker": "系統", "text": "【一艘飛船懸浮在大樓上空。銀灰色的船體在夕陽中反射出異樣的光。】", "next": "n4" },
+      { "id": "n4", "speaker": "系統", "text": "【從飛船底部射出一道光柱，照在天台正中央。】", "next": "n5" },
+      { "id": "n5", "speaker": "主角", "text": "……", "next": "branch" },
+      {
+        "id": "branch",
+        "type": "check_flag",
+        "condition": { "flag": "truth_revealed" },
+        "ifTrue": "prepared",
+        "ifFalse": "surprised"
+      },
+      { "id": "prepared", "speaker": "主角", "text": "我就知道。", "next": "p2" },
+      { "id": "p2", "speaker": "主角", "text": "文件裡說的「他們已經在這裡了」。", "next": "p3" },
+      { "id": "p3", "speaker": "主角", "text": "那些說話太精確的人。變異的魚。眼睛會變色的病患。", "next": "p4" },
+      { "id": "p4", "speaker": "主角", "text": "全部都說得通了。", "next": "beam" },
+      { "id": "surprised", "speaker": "主角", "text": "……什麼？", "next": "s2" },
+      { "id": "s2", "speaker": "主角", "text": "那是……飛船？", "next": "s3" },
+      { "id": "s3", "speaker": "主角", "text": "（不可能。這不可能。）", "next": "s4" },
+      { "id": "s4", "speaker": "主角", "text": "（但它就在那裡。比任何幻覺都要真實。）", "next": "beam" },
+      { "id": "beam", "speaker": "系統", "text": "【光柱開始將你拉向飛船。】", "next": "choice1" },
+      {
+        "id": "choice1",
+        "type": "choice",
+        "speaker": "主角",
+        "text": "（身體被光柱包裹，感覺到一股上升的力量——）",
+        "choices": [
+          { "text": "（不抵抗。讓光柱帶走我。）", "next": "accept_beam", "setFlag": { "accepted_beam": true } },
+          { "text": "（掙扎。但還是被拉了上去。）", "next": "resist_beam", "setFlag": { "resisted_beam": true } }
+        ]
+      },
+      { "id": "accept_beam", "speaker": "主角", "text": "（……好吧。反正也沒有回頭路了。）", "next": "enter_ship" },
+      { "id": "resist_beam", "speaker": "主角", "text": "（不——我不想被——）", "next": "resist2" },
+      { "id": "resist2", "speaker": "系統", "text": "【掙扎是徒勞的。光柱的力量遠超人類。】", "next": "enter_ship" },
+      { "id": "enter_ship", "speaker": "系統", "text": "【你被傳送進入飛船內部。】", "next": "n14" },
+      { "id": "n14", "speaker": "系統", "text": "【金屬走廊、發光的管線、低沉的機械嗡鳴聲。空氣中有一種聞不出來的味道。】", "next": "n15" },
+      { "id": "n15", "speaker": "系統", "text": "【這裡不屬於地球。】", "next": "n16" },
+      {
+        "id": "n16",
+        "type": "check_flag",
+        "condition": { "flag": "heard_fortune" },
+        "ifTrue": "recall_prophecy",
+        "ifFalse": "no_prophecy"
+      },
+      { "id": "recall_prophecy", "speaker": "主角", "text": "（那個算命師說的沒錯——我的命格不屬於『這裡』。）", "next": "n17" },
+      { "id": "no_prophecy", "speaker": "主角", "text": "（這到底是什麼地方……）", "next": "n17" },
+      { "id": "n17", "speaker": "主角", "text": "（但也許……我本來就不屬於那個讓我窒息的社會。）", "next": "end" }
+    ]
+  },
+
+  "boss_pre_battle": {
+    "id": "boss_pre_battle",
+    "speaker": "出差到地球的指揮官",
+    "location": "10F 外星指揮艦橋",
+    "triggerOnce": true,
+    "onComplete": { "setFlag": { "boss_dialog_seen": true } },
+    "nodes": [
+      { "id": "start", "speaker": "系統", "text": "【艦橋中央。全息螢幕環繞四周，顯示著地球各地的影像。】", "next": "n1" },
+      { "id": "n1", "speaker": "系統", "text": "【一個身影轉過身來。他的外表像人類，但比例微妙地不對——太完美了。】", "next": "n2" },
+      { "id": "n2", "text": "你果然來了。", "next": "n3" },
+      { "id": "n3", "speaker": "主角", "text": "你就是……這一切的幕後黑手？", "next": "n4" },
+      { "id": "n4", "text": "幕後黑手？", "next": "n5" },
+      { "id": "n5", "text": "（笑了。那個笑容終於不再偽裝成人類的樣子。）", "next": "n6" },
+      { "id": "n6", "text": "你們人類總喜歡這樣歸類。英雄和惡人。好人和壞人。", "next": "n7" },
+      { "id": "n7", "text": "我只是被派來出差的。觀察、記錄、模擬。", "next": "n8" },
+      { "id": "n8", "speaker": "主角", "text": "模擬？你們在模擬什麼？", "next": "n9" },
+      { "id": "n9", "text": "你們的社會。你們的規則。你們的「正常」。", "next": "n10" },
+      { "id": "n10", "text": "我們派了偽裝體混入你們之中——", "next": "n11" },
+      { "id": "n11", "text": "超商店員、上班族、銀行員、醫生、刑警……", "next": "n12" },
+      { "id": "n12", "text": "學習怎麼「當一個正常的人類」。", "next": "check_knowledge" },
+      {
+        "id": "check_knowledge",
+        "type": "check_flag",
+        "condition": { "flag": "truth_revealed" },
+        "ifTrue": "player_knows",
+        "ifFalse": "player_clueless"
+      },
+      { "id": "player_knows", "speaker": "主角", "text": "我知道。文件裡寫了——「融合階段完成 94%」。", "next": "pk2" },
+      { "id": "pk2", "text": "（挑眉）你解開了加密文件？有趣。看來那個 APP 比我們想的更好用。", "next": "why_me" },
+      { "id": "player_clueless", "speaker": "主角", "text": "……所以那些說話怪怪的人，都是你們的人？", "next": "pc2" },
+      { "id": "pc2", "text": "不全是。但比你想像的多。", "next": "why_me" },
+      { "id": "why_me", "speaker": "主角", "text": "那你們為什麼要找我？我不過是個……", "next": "wm2" },
+      { "id": "wm2", "speaker": "主角", "text": "一個什麼都不是的廢物宅男。", "next": "n13" },
+      { "id": "n13", "text": "因為——", "next": "n14" },
+      { "id": "n14", "text": "你是唯一一個「不屬於那個系統」的人。", "next": "n15" },
+      { "id": "n15", "speaker": "主角", "text": "……什麼意思？", "next": "n16" },
+      { "id": "n16", "text": "我們的社會模擬技術，可以完美複製人類的社會行為。", "next": "n17" },
+      { "id": "n17", "text": "遵守規則、維持禮貌、服從權威、追求認同——", "next": "n18" },
+      { "id": "n18", "text": "對 99.97% 的人類有效。", "next": "n19" },
+      { "id": "n19", "text": "但你不一樣。", "next": "n20" },
+      { "id": "n20", "text": "你不遵守規則。你不服從權威。你不在乎「正常」。", "next": "n21" },
+      { "id": "n21", "text": "你甚至不在乎自己在社會中活不下去。", "next": "n22" },
+      { "id": "n22", "text": "你的反社會性格——對我們來說，是一種免疫力。", "next": "choice1" },
+      {
+        "id": "choice1",
+        "type": "choice",
+        "speaker": "主角",
+        "text": "（免疫力。我的「缺陷」……是某種天賦？）",
+        "choices": [
+          { "text": "所以我一直格格不入……是因為這個？", "next": "reflect" },
+          { "text": "我不在乎什麼免疫力。我只想知道——你們打算對地球做什麼？", "next": "demand" }
+        ]
+      },
+      { "id": "reflect", "speaker": "主角", "text": "我一直覺得自己是個失敗者。不合群、沒用、被社會拋棄。", "next": "r2" },
+      { "id": "r2", "speaker": "主角", "text": "你現在告訴我，這反而是某種……天賦？", "next": "r3" },
+      { "id": "r3", "text": "天賦、缺陷——這些只是角度不同而已。", "next": "final_words" },
+      { "id": "demand", "text": "做什麼？（笑了）你的問題很直接。果然跟其他人不一樣。", "next": "d2" },
+      { "id": "d2", "text": "我們在觀察。在學習。在準備。", "next": "d3" },
+      { "id": "d3", "text": "門的另一邊——有你無法想像的東西。", "next": "final_words" },
+      { "id": "final_words", "text": "但你確實是唯一能走到這裡的人類。", "next": "fw2" },
+      { "id": "fw2", "text": "所以——", "next": "fw3" },
+      { "id": "fw3", "text": "讓我測試一下，你的「免疫力」到底有多強。", "next": "fw4" },
+      { "id": "fw4", "speaker": "系統", "text": "【外星指揮官進入戰鬥姿態！】", "next": "end" }
+    ]
+  },
+
+  "ending_portal": {
+    "id": "ending_portal",
+    "speaker": "系統",
+    "location": "10F 外星指揮艦橋",
+    "triggerOnce": true,
+    "condition": { "flag": "boss_defeated" },
+    "onComplete": { "setFlag": { "game_clear": true, "otherworld_gate_open": true } },
+    "nodes": [
+      { "id": "start", "speaker": "系統", "text": "【外星指揮官倒下了。】", "next": "n1" },
+      { "id": "n1", "speaker": "出差到地球的指揮官", "text": "（喘息）……不愧是你。", "next": "n2" },
+      { "id": "n2", "speaker": "出差到地球的指揮官", "text": "你以為我們只有一個前哨站嗎？", "next": "n3" },
+      { "id": "n3", "speaker": "出差到地球的指揮官", "text": "門的另一邊……那才是真正的戰場。", "next": "n4" },
+      { "id": "n4", "speaker": "系統", "text": "【艦橋後方的裝置開始發光——一陣低頻震動從腳底傳來。】", "next": "n5" },
+      { "id": "n5", "speaker": "系統", "text": "【一扇傳送門在空中撕裂般地打開。】", "next": "n6" },
+      { "id": "n6", "speaker": "系統", "text": "【門的另一邊——無法辨識的建築、漂浮的大地、從未見過的天空顏色。】", "next": "n7" },
+      { "id": "n7", "speaker": "主角", "text": "……", "next": "choice1" },
+      {
+        "id": "choice1",
+        "type": "choice",
+        "speaker": "主角",
+        "text": "（傳送門就在面前。發出微弱的嗡鳴聲。）",
+        "choices": [
+          { "text": "（走向傳送門）", "next": "approach_portal" },
+          { "text": "（轉身看了看身後的路）", "next": "look_back" }
+        ]
+      },
+      { "id": "approach_portal", "speaker": "系統", "text": "【你向傳送門伸出手——】", "next": "portal_close" },
+      { "id": "look_back", "speaker": "主角", "text": "（從便利商店到這裡……我走了好遠。）", "next": "lb2" },
+      { "id": "lb2", "speaker": "主角", "text": "（1 樓的店長。夜市的算命師。水族館的飼育員。）", "next": "lb3" },
+      { "id": "lb3", "speaker": "主角", "text": "（……我第一次覺得，這個世界上有人在乎我的存在。）", "next": "approach_portal_2" },
+      { "id": "approach_portal_2", "speaker": "系統", "text": "【你轉身走向傳送門，伸出手——】", "next": "portal_close" },
+      { "id": "portal_close", "speaker": "系統", "text": "【傳送門開始不穩定地閃爍。】", "next": "pc2" },
+      { "id": "pc2", "speaker": "系統", "text": "【連接不穩定……能量不足。】", "next": "pc3" },
+      { "id": "pc3", "speaker": "系統", "text": "【傳送門在你觸碰到之前，緩緩關閉了。】", "next": "pc4" },
+      { "id": "pc4", "speaker": "主角", "text": "……", "next": "reflection" },
+      { "id": "reflection", "speaker": "主角", "text": "（那個世界……是什麼？）", "next": "ref2" },
+      { "id": "ref2", "speaker": "主角", "text": "（指揮官說那是「真正的戰場」。）", "next": "check_memories" },
+      {
+        "id": "check_memories",
+        "type": "check_flag",
+        "condition": { "flag": "heard_keeper_dream" },
+        "ifTrue": "remember_dream",
+        "ifFalse": "skip_dream"
+      },
+      { "id": "remember_dream", "speaker": "主角", "text": "（水族館的飼育員也說過——他夢到門的另一邊不是這個世界。）", "next": "r3" },
+      { "id": "skip_dream", "next": "r3" },
+      { "id": "r3", "speaker": "主角", "text": "（算命師說我的命格「不屬於這裡」。）", "next": "r4" },
+      { "id": "r4", "speaker": "主角", "text": "（店長給我的 APP……）", "next": "r5" },
+      { "id": "r5", "speaker": "系統", "text": "【你打開 APP，滑到最底部的「關於」頁面。】", "next": "r6" },
+      { "id": "r6", "speaker": "系統", "text": "【開發者名稱：Xi-rho-tau-alpha-lambda-7】", "next": "r7" },
+      { "id": "r7", "speaker": "主角", "text": "（……那不是任何人類語言。）", "next": "r8" },
+      { "id": "r8", "speaker": "主角", "text": "（店長……你到底是什麼人？）", "next": "r9" },
+      { "id": "r9", "speaker": "主角", "text": "（……）", "next": "epilogue" },
+      { "id": "epilogue", "speaker": "主角", "text": "（我不知道門的另一邊有什麼。）", "next": "e2" },
+      { "id": "e2", "speaker": "主角", "text": "（也許是答案。也許是更多的問題。）", "next": "e3" },
+      { "id": "e3", "speaker": "主角", "text": "（但至少——）", "next": "e4" },
+      { "id": "e4", "speaker": "主角", "text": "（我不再是那個躲在房間裡的人了。）", "next": "credits" },
+      { "id": "credits", "speaker": "系統", "text": "【感謝遊玩「魔塔：都市傳說」】", "next": "credits2" },
+      { "id": "credits2", "speaker": "系統", "text": "【故事還沒結束——敬請期待第二章。】", "next": "tbc" },
+      { "id": "tbc", "speaker": "系統", "text": "To be continued...", "next": "end" }
+    ]
+  }
+}

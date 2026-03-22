@@ -1,0 +1,232 @@
+{
+  "_doc": "Phase 1 色塊配色表 — Modern Tower 所有 tile 類型的原型顏色",
+
+  "ui": {
+    "canvasBg":     "#1a1a2e",
+    "panelBg":      "#16213e",
+    "border":       "#0f3460",
+    "accentBorder": "#533483",
+    "dangerBorder": "#e94560"
+  },
+
+  "player": {
+    "fill":    "#00e5ff",
+    "outline": "#0097a7",
+    "_note":   "青色系，在所有場景底色上都高對比"
+  },
+
+  "floor": {
+    "convenience_store": {
+      "ground":  "#f5f0e1",
+      "wall":    "#b0a89a",
+      "_note":   "超商：米白磁磚地板、淺棕牆"
+    },
+    "restaurant": {
+      "ground":  "#e8d5b7",
+      "wall":    "#8b7355",
+      "_note":   "餐廳：暖木色地板、深棕牆"
+    },
+    "office": {
+      "ground":  "#d0d5dd",
+      "wall":    "#8a9bb0",
+      "_note":   "辦公室：灰色地毯、灰藍牆"
+    },
+    "bank": {
+      "ground":  "#e0dcd0",
+      "wall":    "#6b6b6b",
+      "_note":   "銀行：大理石地板、深灰牆"
+    },
+    "aquarium": {
+      "ground":  "#1a3a5c",
+      "wall":    "#0d2137",
+      "_note":   "水族館：深藍地板、極深藍牆"
+    },
+    "research_lab": {
+      "ground":  "#2a2a3e",
+      "wall":    "#3d3d5c",
+      "_note":   "研究設施：暗紫灰，過渡層"
+    },
+    "alien_base": {
+      "ground":  "#1a1a2e",
+      "wall":    "#2d1b4e",
+      "_note":   "外星基地：深紫黑"
+    }
+  },
+
+  "doors": {
+    "yellow": {
+      "fill":    "#ffd700",
+      "outline": "#b8960f",
+      "_note":   "黃色門禁卡對應門"
+    },
+    "blue": {
+      "fill":    "#4ea8de",
+      "outline": "#2980b9",
+      "_note":   "藍色門禁卡對應門"
+    },
+    "red": {
+      "fill":    "#e94560",
+      "outline": "#b8293e",
+      "_note":   "紅色門禁卡對應門"
+    },
+    "iron": {
+      "fill":    "#808080",
+      "outline": "#555555",
+      "_note":   "鐵門（特殊條件開啟）"
+    }
+  },
+
+  "keys": {
+    "yellow":  "#ffd700",
+    "blue":    "#4ea8de",
+    "red":     "#e94560"
+  },
+
+  "items": {
+    "potion_small": {
+      "fill":    "#ff6b6b",
+      "outline": "#c0392b",
+      "_note":   "小能量飲料，回復少量 HP"
+    },
+    "potion_large": {
+      "fill":    "#e94560",
+      "outline": "#96172e",
+      "_note":   "大能量飲料，回復大量 HP"
+    },
+    "gem_atk": {
+      "fill":    "#ff6b35",
+      "outline": "#c0441a",
+      "_note":   "攻擊寶石（橘紅）"
+    },
+    "gem_def": {
+      "fill":    "#4ea8de",
+      "outline": "#2471a3",
+      "_note":   "防禦寶石（藍）"
+    },
+    "sword": {
+      "fill":    "#f0e68c",
+      "outline": "#b8a62e",
+      "_note":   "武器（金黃）"
+    },
+    "shield": {
+      "fill":    "#87ceeb",
+      "outline": "#5b9bd5",
+      "_note":   "護盾（淺藍）"
+    },
+    "coin": {
+      "fill":    "#ffd700",
+      "outline": "#daa520",
+      "_note":   "金幣"
+    },
+    "special": {
+      "fill":    "#da70d6",
+      "outline": "#9b30ff",
+      "_note":   "特殊道具（紫色）"
+    }
+  },
+
+  "enemies": {
+    "_doc": "怪物按強度分 5 個色階，同色階內用深淺區分個體",
+
+    "tier1_lowlife": {
+      "fill":    "#8bc34a",
+      "outline": "#558b2f",
+      "examples": ["學生", "屁孩", "路人"],
+      "_note":   "淺綠 — 最弱的日常人物"
+    },
+    "tier2_worker": {
+      "fill":    "#ffb74d",
+      "outline": "#e65100",
+      "examples": ["超商店員", "餐廳服務生", "外送員"],
+      "_note":   "橘色 — 有點戰鬥力的工作者"
+    },
+    "tier3_professional": {
+      "fill":    "#ef5350",
+      "outline": "#b71c1c",
+      "examples": ["上班族", "工程師", "銀行員"],
+      "_note":   "紅色 — 中等威脅的專業人士"
+    },
+    "tier4_authority": {
+      "fill":    "#ab47bc",
+      "outline": "#6a1b9a",
+      "examples": ["刑警", "主管", "CEO", "黑道"],
+      "_note":   "紫色 — 高威脅的權威人物"
+    },
+    "tier5_alien": {
+      "fill":    "#26c6da",
+      "outline": "#00838f",
+      "examples": ["外星士兵", "外星科學家", "外星指揮官"],
+      "_note":   "青綠 — 外星生物，最高威脅"
+    },
+    "boss": {
+      "fill":    "#ff1744",
+      "outline": "#d50000",
+      "glow":    "#ff5252",
+      "_note":   "BOSS — 鮮紅+發光效果"
+    }
+  },
+
+  "npcs": {
+    "merchant": {
+      "fill":    "#66bb6a",
+      "outline": "#2e7d32",
+      "_note":   "商人（綠色=安全/交易）"
+    },
+    "story": {
+      "fill":    "#42a5f5",
+      "outline": "#1565c0",
+      "_note":   "劇情NPC（藍色=資訊）"
+    },
+    "special": {
+      "fill":    "#ffd54f",
+      "outline": "#f9a825",
+      "_note":   "特殊NPC（金色=重要）"
+    }
+  },
+
+  "terrain": {
+    "stairs_up": {
+      "fill":    "#aed581",
+      "outline": "#689f38",
+      "_note":   "上樓電梯（綠=前進）"
+    },
+    "stairs_down": {
+      "fill":    "#90caf9",
+      "outline": "#42a5f5",
+      "_note":   "下樓電梯（藍=回退）"
+    },
+    "lava": {
+      "fill":    "#ff5722",
+      "outline": "#bf360c",
+      "_note":   "岩漿/危險地形"
+    },
+    "ice": {
+      "fill":    "#b3e5fc",
+      "outline": "#4fc3f7",
+      "_note":   "冰面/滑動地形"
+    },
+    "energy_field": {
+      "fill":    "#ce93d8",
+      "outline": "#8e24aa",
+      "_note":   "能量場（外星層）"
+    }
+  },
+
+  "decorations": {
+    "breakable_wall": {
+      "fill":    "#a1887f",
+      "outline": "#6d4c41",
+      "_note":   "可破壞的牆壁（比普通牆淺）"
+    },
+    "vending_machine": {
+      "fill":    "#4dd0e1",
+      "outline": "#00838f",
+      "_note":   "自動販賣機"
+    },
+    "computer": {
+      "fill":    "#90a4ae",
+      "outline": "#546e7a",
+      "_note":   "電腦/終端機"
+    }
+  }
+}
